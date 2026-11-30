@@ -36,17 +36,51 @@ def sem_cercas(texto):
 
 
 def testes_passados(saida):
-    """Conjunto (classe, método) dos testes que passaram, lido do log -v do unittest ou do pytest."""
-    ok = set()
+    """Conjunto (classe, método) dos testes que passaram, lido do log -v do unittest ou do pytest.
+
+    No unittest, um teste COM docstring ocupa duas linhas no log:
+        test_x (tests.mod.Classe.test_x)
+        Primeira linha da docstring ... ok
+    por isso o nome fica pendente até aparecer o "... ok" da linha seguinte."""
+    ok, pendente = set(), None
     for l in saida.splitlines():
         m = re.search(r"::(\w+)::(test_\w+)\s+PASSED", l)  # pytest -v
         if m:
             ok.add((m.group(1), m.group(2)))
             continue
-        m = re.match(r"(test_\w+) \(([\w.]+)\) \.\.\. ok", l)  # unittest -v
+        m = re.match(r"(test_\w+) \(([\w.]+)\)(?: \.\.\. (ok))?\s*$", l)  # unittest -v
         if m:
-            ok.add((m.group(2).split(".")[-2], m.group(1)))
+            ref = (m.group(2).split(".")[-2], m.group(1))
+            if m.group(3):
+                ok.add(ref)
+                pendente = None
+            else:
+                pendente = ref
+            continue
+        if pendente is not None:
+            if l.rstrip().endswith("... ok"):
+                ok.add(pendente)
+            pendente = None
     return ok
+
+
+def testes_do_codigo():
+    """(classe, método) de todos os testes escritos em tests/*.py.
+
+    Serve de reserva quando o log só traz o total (ex.: `pytest` sem -v, que imprime apenas
+    "N passed"). Só é usada se a suíte inteira terminou sem falhas."""
+    achados = set()
+    for arq in sorted((RAIZ / "05_Codigo_Fonte" / "tests").glob("test_*.py")):
+        cls = None
+        for l in ler(arq).splitlines():
+            m = re.match(r"class (\w+)\(", l)
+            if m:
+                cls = m.group(1)
+                continue
+            m = re.match(r"    def (test_\w+)\(", l)
+            if m and cls:
+                achados.add((cls, m.group(1)))
+    return achados
 
 
 def testes_do_caso(texto):
@@ -106,8 +140,11 @@ def evidencias():
             total = m3.groups()
     resumo = ler(EVID / "resumo_execucao.md")
     campo = lambda r: (re.search(r, resumo) or [None, "não identificado"])[1].strip()
+    passados = testes_passados(saida)
+    if ok and not passados:  # log sem nomes de teste (pytest sem -v): a suíte inteira passou
+        passados = testes_do_codigo()
     return {
-        "passados": testes_passados(saida),
+        "passados": passados,
         "testes": str(n_testes), "ok": ok,
         "resultado": "OK, nenhum teste falhou" if ok else fim.strip(),
         "stmts": total[0], "miss": total[1], "cobertura": virgula(total[2]) + "%",

@@ -398,5 +398,36 @@ class ComissaoSemTetoTest(BaseCorrecoes):
         self.assertEqual((fo["adicionais_centavos"], fo["total_centavos"]), (300000, 400000))
 
 
+class LeitorDeResultadosTest(unittest.TestCase):
+    """CT059 - BUG010: o consolidador de métricas lê o log do unittest e do pytest sem inventar reprovações."""
+
+    LOG_UNITTEST = (
+        "test_a (tests.mod.ClasseTest.test_a) ... ok\n"
+        "test_b (tests.mod.ClasseTest.test_b)\n"
+        "Primeira linha da docstring do teste b. ... ok\n"
+        "test_c (tests.mod.ClasseTest.test_c) ... FAIL\n"
+        "test_d (tests.mod.ClasseTest.test_d)\n"
+        "Docstring do teste d. ... ERROR\n"
+    )
+
+    def test_teste_com_docstring_ocupa_duas_linhas_e_conta_como_passado(self):
+        import atualizar_documentos as ad
+        passados = ad.testes_passados(self.LOG_UNITTEST)
+        self.assertEqual(passados, {("ClasseTest", "test_a"), ("ClasseTest", "test_b")})
+
+    def test_total_do_unittest_e_do_pytest_sem_v_nunca_vira_interrogacao(self):
+        import atualizar_documentos as ad
+        self.assertEqual(ad.contar_testes("Ran 77 tests in 40.2s\n\nOK\n"), (77, True))
+        self.assertEqual(ad.contar_testes("....\n77 passed in 79.78s\n"), (77, True))
+        self.assertEqual(ad.contar_testes("1 failed, 76 passed in 80.01s\n"), (76, False))
+
+    def test_reserva_lista_os_testes_do_codigo_quando_o_log_nao_tem_nomes(self):
+        import atualizar_documentos as ad
+        escritos = ad.testes_do_codigo()
+        self.assertIn(("ComissaoSemTetoTest", "test_calculo_com_comissao_de_150_por_cento"), escritos)
+        self.assertIn(("CalculoTest", "test_dinheiro"), escritos)
+        self.assertGreaterEqual(len(escritos), 77)
+
+
 if __name__ == "__main__":
     unittest.main()

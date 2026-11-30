@@ -14,7 +14,7 @@
 - Git, repositório único com a estrutura de entrega (`Projeto_FolhaPagamento/`).
 - Ramo main sempre funcional; commits diretos em main, sem pull requests; revisão técnica registrada em ata antes de cada entrega.
 - Evidência do histórico (URL do repositório, log de commits e tags): `10_Qualidade/Evidencia_Controle_de_Versao.md`.
-- Marcos com *tags*: `v1.2-A1` (entrega A1) e a tag da A3 é `v1.3-A3`.
+- Marcos com *tags*: `v1.2-A1` (entrega A1) a tag da A3 homologada é `v1.3-A3` e a da entrega final é `v1.3.1-A3`.
 - Não versionar: `__pycache__/`, `instance/` (banco e chave secreta), `.venv/`, `.coverage`.
 
 ## Revisões Técnicas

@@ -89,7 +89,7 @@ for p in RAIZ.rglob("*"):
             erros.append(f"referência a requirements.md (o arquivo é .txt): {p.relative_to(RAIZ)}")
 
 # limpeza: .bat, executável e pasta 11 não podem mais ser citados (exceto nos arquivos que explicam a dispensa)
-EXCECOES = {"verificar_entrega.py", "Historico_Git.md", "Registro_de_Aceite_de_Desvios.md",
+EXCECOES = {"verificar_entrega.py", "empacotar_entrega.py", "Historico_Git.md", "Registro_de_Aceite_de_Desvios.md",
             "Relatorio_de_Revisao_Tecnica.md", "Sequencia_das_Evidencias_MM01_MM02.md"}
 for p in RAIZ.rglob("*"):
     rel = p.relative_to(RAIZ)
@@ -128,6 +128,32 @@ if hist.exists():
                 if re.search(r"\d", h) and re.search(r"[a-f]", h) and h not in ht:
                     erros.append(f"hash {h} citado em {f} não existe no Historico_Git.md")
 
+# ZIP executável de 07_Executavel: cada arquivo de código/manual dele tem de ser IGUAL ao do projeto
+exe = RAIZ / "07_Executavel" / "Projeto_FolhaPagamento_Executavel.zip"
+if exe.exists():
+    import zipfile
+    with zipfile.ZipFile(exe) as z:
+        if z.testzip() is not None:
+            erros.append("07_Executavel: ZIP corrompido")
+        antigos = []
+        for nome in z.namelist():
+            if nome.endswith("/"):
+                continue
+            rel = nome.split("/", 1)[1] if "/" in nome else nome
+            vivo = RAIZ / rel
+            if not vivo.exists():
+                antigos.append(rel + " (não existe mais no projeto)")
+            elif z.read(nome) != vivo.read_bytes():
+                antigos.append(rel)
+        sensiveis = [n for n in z.namelist() if re.search(r"instance/|secret\.key|\.db$|\.pyc$|__pycache__", n)]
+        for n in sensiveis:
+            erros.append(f"07_Executavel: arquivo que não deve ir no pacote: {n}")
+        if antigos:
+            erros.append("07_Executavel está DESATUALIZADO em relação ao projeto (" + ", ".join(antigos[:6])
+                         + (f" e mais {len(antigos) - 6}" if len(antigos) > 6 else "") + "): rode empacotar_entrega.py")
+else:
+    erros.append("FALTA 07_Executavel/Projeto_FolhaPagamento_Executavel.zip: rode empacotar_entrega.py")
+
 # git
 if (RAIZ / ".git").exists():
     def git(*a):
@@ -140,8 +166,8 @@ if (RAIZ / ".git").exists():
     rastreados = [x for x in git("ls-files").splitlines() if re.search(r"instance/|secret\.key|\.db$|(^|/)\.coverage$|htmlcov/|__pycache__", x)]
     for x in rastreados:
         erros.append(f"git rastreia arquivo que não deveria: {x}")
-    if "v1.3-A3" not in git("tag").split():
-        avisos.append("a tag v1.3-A3 ainda não existe")
+    if "v1.3.1-A3" not in git("tag").split():
+        avisos.append("a tag v1.3.1-A3 ainda não existe")
 
 print(f"{len(erros)} erro(s), {len(avisos)} aviso(s)\n")
 for e in erros:

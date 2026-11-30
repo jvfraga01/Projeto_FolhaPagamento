@@ -1,10 +1,10 @@
 # 8. Especificação de Casos de Teste
 
-Total: **58 casos** (CT001–CT058; o CT029 e o CT037 têm duas linhas cada, sufixos `-A` e `-M`, e a coluna `Tipo` classifica cada linha).
+Total: **59 casos** (CT001–CT059; o CT029 e o CT037 têm duas linhas cada, sufixos `-A` e `-M`, e a coluna `Tipo` classifica cada linha).
 
 **Legenda de tipo**
 - **Auto**: automatizado em `05_Codigo_Fonte/tests/test_sistema.py` e `tests/test_correcoes_a3.py` (última execução: <!--A:testes-->74<!--/A--> testes, <!--A:resultado-->OK, nenhum teste falhou<!--/A-->, em <!--A:data-->17/11/2026 19:08<!--/A-->). Reexecutar a cada entrega com `python gerar_cobertura.py`.
-- **Manual (planejado)**: roteiro de execução manual **ainda não executado**; o resultado obtido é registrado em `09_Homologacao/Testes_de_Aceitacao.md` com data e responsável.
+- **Manual**: roteiro executado por pessoas (CT037-M e CT039, rodada B de 24/11/2026); o resultado obtido, a data e o responsável estão em `09_Homologacao/Testes_de_Aceitacao.md`.
 - Casos que têm uma parte automática e outra manual aparecem em **duas linhas** (sufixos `-A` e `-M`).
 
 **Massa de dados padrão** (criada pelos testes automatizados): Ana RH (nível 1, Padrão, 5.000,00); Fabio Financeiro (nível 2, Padrão, 4.000,00); Joao Comum (nível 3, Comissionado, base 3.000,00, comissão 3,00%); Maria Comum (nível 3, Por Produção, base 2.000,00, valor por unidade 2,50); Paulo Padrao (nível 3, Padrão, 2.500,00). Todos com nascimento 15/03/1990 (senha inicial 15031990) e contrato desde 01/01/2026.
@@ -45,7 +45,7 @@ Resultado obtido e situação final dos casos manuais: `09_Homologacao/Testes_de
 | CT028 | RN013 | Sem reabertura e uma folha por mês | Tentar reabrir; gerar o mesmo mês duas vezes | Sem rota de reabertura (404); apenas 1 folha por colaborador | Auto | FolhaTest.test_nao_ha_reabertura_nem_segunda_folha_no_mes |
 | CT029-A | RF017 | Recibo individual (acesso e valores) | Joao abre Minhas folhas e o recibo de março/2026 fechado; tenta o recibo da Maria | Recibo próprio 200; recibo de outro 403 | Auto | PermissaoTest.test_nivel3_nao_ve_folha_de_outro_nem_recebe_dados |
 | CT029-M | RF017 | Recibo individual (conteúdo e botão Imprimir) | Abrir o recibo no navegador e conferir os campos | Mostra matrícula, nome, tipo, salário base, vendas, adicional e líquido; botão Imprimir; aviso PRÉVIA só em mês aberto | Auto | ListaEReciboTest.test_recibo_mostra_os_campos_e_o_botao_imprimir |
-| CT030 | RF020 | Regras de impressão do recibo e do relatório | Ler `static/style.css` e as telas `recibo.html` e `relatorio.html` | O CSS de impressão (@media print) oculta menu, botões e filtros; as duas telas têm o botão Imprimir (a pré-visualização visual é mostrada na apresentação) | Auto | ImpressaoTest.test_css_de_impressao_oculta_menu_e_botoes |
+| CT030 | RF020 | Regras de impressão do recibo e do relatório | Ler `static/style.css` e as telas `recibo.html` e `relatorio.html` | O CSS de impressão (@media print) oculta menu, botões e filtros; as duas telas têm o botão Imprimir (a pré-visualização de impressão do recibo foi capturada no MM02: `MM02B_17` e `MM02B_31`) | Auto | ImpressaoTest.test_css_de_impressao_oculta_menu_e_botoes |
 | CT031 | RNF004 | Novo tipo de remuneração sem alterar os existentes | Registrar em CALCULADORES o tipo EXPERIMENTAL com adicional fixo de R$ 100,00; calcular com base 1.000,00; recalcular os 3 tipos existentes (base 1.000,00, vendas 5.000,00, 100 un, 3%, valor 2,50) antes e depois | EXPERIMENTAL: total 1.100,00; Padrão, Comissionado e Por Produção com resultados idênticos aos de antes do registro | Auto | CalculoTest.test_novo_calculador_sem_alterar_os_existentes |
 | CT032 | RNF005 | Proteção CSRF | Enviar POST sem token | HTTP 400, nada executado | Auto | LoginTest.test_post_sem_csrf_e_recusado |
 | CT033 | RNF005 | Escape de HTML e sigilo do hash | Cadastrar nome '<script>alert(1)</script>'; abrir páginas e procurar o hash | Script aparece como texto; hash nunca exibido | Auto | FiltrosTest.test_nome_com_html_e_escapado; LoginTest.test_nao_vaza_hash_de_senha |
@@ -55,7 +55,7 @@ Resultado obtido e situação final dos casos manuais: `09_Homologacao/Testes_de
 | CT037-A | RF010, RNF006 | Primeira execução cria banco e admin (parte automática) | Criar a aplicação com um arquivo de banco novo; entrar com 1 / 01012000 | Banco criado; admin matrícula 1, nível 1, ativo; o primeiro login redireciona para a troca de senha | Auto | PrimeiraExecucaoTest.test_banco_novo_cria_admin_e_exige_troca |
 | CT037-M | RF010, RNF006 | Iniciar com `python run.py` e persistência após reabrir (manual) | Descompactar o ZIP de entrega em pasta limpa; iniciar com `python run.py`; entrar com 1 / 01012000; trocar a senha; cadastrar um colaborador; fechar a janela; abrir de novo e consultar a lista | Navegador abre sozinho; login e troca obrigatória funcionam; o colaborador cadastrado continua na lista depois de reabrir | Manual (executado em 24/11/2026, rodada B) | MM01 em `09_Homologacao/Testes_de_Aceitacao.md` |
 | CT038 | RN003 | Salário zero válido | Cadastrar "Salario Zero", tipo Padrão, salário 0,00; calcular Comissionado com base 0,00, vendas 1.000,00, comissão 3% | Cadastro aceito (302), salário 0 centavos; cálculo: adicional 30,00 e total 30,00; Padrão com 0,00 = total 0,00 | Auto | FiltrosTest.test_cadastro_com_salario_zero_e_aceito; CalculoTest.test_salario_zero_valido |
-| CT039 | RNF001 | Roteiro de usabilidade (5 tarefas) | Executar as 5 tarefas do Plano de Testes (seção Roteiro de Usabilidade) com 2 integrantes da equipe, autorizado pelo professor em 23/11/2026 (um com conta RH e um com conta Financeiro, cada um nas tarefas do seu perfil), sem ajuda do facilitador | Todas as tarefas aplicáveis ao perfil de cada participante concluídas sem ajuda, dentro dos limites do Plano, e nota média ≥ 4 em "foi fácil de usar" | Manual (rodada B de 24/11/2026; situação final pendente) | MM02 em `09_Homologacao/Testes_de_Aceitacao.md` |
+| CT039 | RNF001 | Roteiro de usabilidade (5 tarefas) | Executar as 5 tarefas do Plano de Testes (seção Roteiro de Usabilidade) com 2 integrantes da equipe, autorizado pelo professor em 23/11/2026 (um com conta RH e um com conta Financeiro, cada um nas tarefas do seu perfil), sem ajuda do facilitador | Todas as tarefas aplicáveis ao perfil de cada participante concluídas sem ajuda, dentro dos limites do Plano, e nota média ≥ 4 em "foi fácil de usar" | Manual (executado em 24/11/2026, rodada B) | MM02 em `09_Homologacao/Testes_de_Aceitacao.md` |
 | CT040 | RNF003 | Persistência após encerrar e reabrir | Cadastrar colaborador (salário 1.234,56); encerrar o aplicativo; reabrir com o mesmo arquivo de banco; consultar | O colaborador existe com salário 123456 centavos. | Auto | PersistenciaTest.test_dados_sobrevivem_ao_reabrir_a_aplicacao |
 | CT041 | RNF007 | Arredondamento em centavos | Base 0,00; comissão 3%; vendas 1.000,50 e depois 4.999,99 | 30,015 → 30,02 (meio para cima); 149,9997 → 150,00; valores em inteiros | Auto | CalculoTest.test_arredondamento_meio_para_cima_em_centavos; CalculoTest.test_dinheiro |
 | CT042 | RNF002 | Validação antes do cálculo e da gravação | Enviar nome vazio, salário -5, vendas -5 e quantidade -3 | Todas recusadas com mensagem; nada é calculado nem gravado | Auto | CalculoTest.test_valores_negativos_sao_recusados; FolhaTest.test_valores_invalidos_nos_lancamentos_nao_salvam; FiltrosTest.test_cadastro_valida_e_cria_com_senha_de_nascimento |
@@ -75,19 +75,21 @@ Resultado obtido e situação final dos casos manuais: `09_Homologacao/Testes_de
 | CT056 | RF013, RF014, RN016 | Reativar preserva o histórico e volta à folha (BUG004) | Fechar março/2026; desabilitar e reativar Paulo; gerar maio/2026 | Folha fechada de março intacta; contrato retomado (sem data de fim); Paulo entra na folha de maio. A data de fim é limpa por desenho: o histórico fica nas folhas fechadas | Auto | ReativacaoETermoDeContratoTest.test_reativar_preserva_folhas_fechadas_e_volta_a_entrar_nas_novas |
 | CT057 | RF014, RN014 | Quem perdeu o contrato sai da folha aberta (BUG005) | Gerar março/2026; mudar o fim de contrato de Paulo para 28/02/2026; gerar de novo | Paulo removido da folha aberta; os demais permanecem | Auto | ReativacaoETermoDeContratoTest.test_gerar_remove_da_folha_aberta_quem_perdeu_o_contrato_no_mes |
 | CT058 | RN005, RF003, RF006 | Comissão acima de 100% é aceita e calculada, sem teto (BUG009) | Cadastrar comissionado com base 1.000,00 e comissão 150,00%; gerar a folha do mês e lançar vendas 2.000,00; calcular também direto pelas regras; converter "150" e "250,5" como percentual e recusar "-1" | Cadastro aceito (302) com 15000 pontos-base; adicional 3.000,00 e total 4.000,00; "150" = 15000 e "250,5" = 25050 pontos-base; "-1" recusado | Auto | ComissaoSemTetoTest.test_calculo_com_comissao_de_150_por_cento; test_cadastro_e_folha_com_comissao_de_150_por_cento; MilharTest.test_percentual_acima_de_100_e_aceito |
+| CT059 | RNF008 | Consolidador de métricas lê o log do unittest e do pytest (BUG010) | Alimentar `atualizar_documentos.py` com: log do unittest em que um teste tem docstring (nome e "... ok" em linhas separadas), falhas e erros; resumo do pytest sem `-v` ("N passed") e com falha | Teste com docstring conta como passado; FAIL e ERROR não contam; o total do unittest e o do pytest são lidos sem "?"; sem nomes no log, a reserva usa os testes escritos no código (nenhum caso fica reprovado por erro de leitura) | Auto | LeitorDeResultadosTest.test_teste_com_docstring_ocupa_duas_linhas_e_conta_como_passado; test_total_do_unittest_e_do_pytest_sem_v_nunca_vira_interrogacao; test_reserva_lista_os_testes_do_codigo_quando_o_log_nao_tem_nomes |
 
 ## Resumo por requisito (cobertura de casos)
 Cada requisito abaixo tem ao menos um caso associado na Matriz de Rastreabilidade (`01_Requisitos/ERS.md`).
 
 | Requisito | Casos | Como é verificado |
 |---|---|---|
-| RF001–RF021 | CT001–CT057 | Conforme a matriz de rastreabilidade |
+| RF001–RF021 | CT001–CT058 | Conforme a matriz de rastreabilidade |
 | RN001–RN008, RN012–RN018 | CT001–CT008, CT015–CT021, CT027, CT028, CT034, CT038 | Casos diretos |
 | RN009–RN011 (opcionais) | CT035, CT045 | Somente no modo com metas |
 | RNF001 | CT039 | Roteiro de usabilidade (execução na A3) |
 | RNF002 | CT042 (CT004–CT007, CT046, CT047) | Entradas inválidas recusadas antes do cálculo |
 | RNF003 | CT040 | Reabertura do banco |
 | RNF004 | CT031 | Calculador experimental |
+| RNF008 | CT043, CT059 | Cobertura medida e consolidação das métricas sem erro de leitura do log |
 | RNF005 | CT024, CT025, CT032, CT033 | Segurança |
 | RNF006 | CT037-A, CT037-M | Primeira execução |
 | RNF007 | CT041 | Arredondamento e centavos |

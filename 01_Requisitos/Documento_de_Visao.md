@@ -6,7 +6,7 @@
 | Projeto               | Sistema de Folha de Pagamento                                     |
 | Equipe                | João Vitor Fraga, Pedro Kolling, Yuri Soares e Luiggi Bortolini   |
 | Data                  | 17/11/2026                                                        |
-| Versão                | 1.3                                                               |
+| Versão                | 1.3.1                                                             |
 | Unidade Curricular    | Garantia da Qualidade de Software                                 |
 
 ## Objetivo
