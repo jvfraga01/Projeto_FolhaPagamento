@@ -19,7 +19,7 @@ Comandos de terminal, requisitos e solução de problemas: [`05_Codigo_Fonte/INS
 | `01_Requisitos` | Documento de Visão, ERS (com rastreabilidade), Registro de Aceite de Desvios | A1 |
 | `02_Analise` | Casos de Uso, diagramas UML | A1 |
 | `03_Projeto` | Arquitetura, planejamento (EAP, cronograma, responsabilidades) | A1 |
-| `04_Testes` | Plano de Testes, Casos de Teste (57) | A1 |
+| `04_Testes` | Plano de Testes, Casos de Teste (58) | A1 |
 | `05_Codigo_Fonte` | Sistema, testes automatizados, instruções | A1 (estrutura) / A3 |
 | `06_Banco_Dados` | Script do banco | A3 |
 | `07_Executavel` | Dispensado pelo professor (ver README da pasta) | A3 |

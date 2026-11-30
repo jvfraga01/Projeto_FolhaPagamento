@@ -33,14 +33,14 @@ Todas as classes abaixo estão em `05_Codigo_Fonte/tests/`. Resultado de cada n�
 
 | Nível | Classes de teste | Testes | O que cobre |
 |---|---|---|---|
-| **Unitário** (sem banco nem web) | `CalculoTest`, `RegimeMetasTest`, `MilharTest` | 20 | Cálculo das 3 remunerações, arredondamento, negativos, zero, novo calculador, modo opcional de metas, conversão de dinheiro e percentual |
+| **Unitário** (sem banco nem web) | `CalculoTest`, `RegimeMetasTest`, `MilharTest` | 21 | Cálculo das 3 remunerações, arredondamento, negativos, zero, novo calculador, modo opcional de metas, conversão de dinheiro e percentual |
 | **Integração: persistência** | `PersistenciaTest`, `PrimeiraExecucaoTest`, `BancoFolhaFechadaTest` | 5 | Dados sobrevivem a reabrir a aplicação; banco novo cria o admin; triggers do banco recusam alterar mês fechado |
-| **Integração: fluxos de negócio** | `FolhaTest`, `FolhaRegimeMetasTest`, `LancamentosTest`, `ReativacaoETermoDeContratoTest`, `EdicaoTest`, `CadastroMilharTest`, `FiltrosTest` | 26 | Cadastro, alteração, filtros, gerar → lançar → fechar, reativar, fim de contrato |
+| **Integração: fluxos de negócio** | `FolhaTest`, `FolhaRegimeMetasTest`, `LancamentosTest`, `ReativacaoETermoDeContratoTest`, `EdicaoTest`, `CadastroMilharTest`, `ComissaoSemTetoTest`, `FiltrosTest` | 28 | Cadastro, alteração, filtros, gerar → lançar → fechar, reativar, fim de contrato |
 | **Integração: relatórios e recibos** | `ListaEReciboTest` | 2 | Lista de colaboradores e recibo (o resumo do relatório, total 16.900,00, é verificado em `FolhaTest` e `FiltrosTest`) |
 | **Integração: segurança entre componentes** | `LoginTest`, `PermissaoTest`, `SenhaTest`, `ForcaTrocaSenhaTest` | 20 | Login, CSRF, 403 sem dados, troca e redefinição de senha, troca obrigatória |
 | **Sistema (interface estática)** | `ImpressaoTest` | 1 | CSS de impressão e botões de imprimir |
 
-Soma por nível: 20 + 5 + 26 + 2 + 20 + 1 = 74 testes no código. O total executado na última medição é o da seção 1 (a tabela só muda quando testes são adicionados).
+Soma por nível: 21 + 5 + 28 + 2 + 20 + 1 = 77 testes no código. O total executado na última medição é o da seção 1 (a tabela só muda quando testes são adicionados).
 
 ## 4. Casos manuais
 Os casos que dependem de uma pessoa (CT037-M e CT039) e seus resultados estão em `09_Homologacao/Testes_de_Aceitacao.md`, seção C. A persistência com `python run.py` faz parte do CT037-M (rodada B de 24/11/2026).

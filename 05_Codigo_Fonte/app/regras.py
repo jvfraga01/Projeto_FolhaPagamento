@@ -61,10 +61,9 @@ def parse_reais(texto) -> int:
 
 
 def parse_percentual(texto) -> int:
-    d = _decimal(texto)
-    if d > 100:
-        raise ValueError("O percentual não pode passar de 100%.")
-    return int((d * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    # Conforme o T1 (RN005), o percentual só não pode ser negativo (já recusado em _decimal);
+    # não existe teto de 100%: comissão de 150% sobre as vendas é um valor válido.
+    return int((_decimal(texto) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
 
 def parse_inteiro(texto) -> int:

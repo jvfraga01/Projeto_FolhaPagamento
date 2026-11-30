@@ -33,8 +33,15 @@ class MilharTest(unittest.TestCase):
     def test_percentual_com_ponto(self):
         self.assertEqual(regras.parse_percentual("3.5"), 350)
         self.assertEqual(regras.parse_percentual("3,00"), 300)
+        self.assertEqual(regras.parse_percentual("10.000"), 1000000)  # ponto de milhar: 10000%
+
+    def test_percentual_acima_de_100_e_aceito(self):
+        """RN005 do T1 só proíbe percentual negativo; não há teto de 100%."""
+        self.assertEqual(regras.parse_percentual("150"), 15000)
+        self.assertEqual(regras.parse_percentual("150,00"), 15000)
+        self.assertEqual(regras.parse_percentual("250,5"), 25050)
         with self.assertRaises(ValueError):
-            regras.parse_percentual("10.000")  # vira 10000% e passa de 100%
+            regras.parse_percentual("-1")
 
     def test_formato_ambiguo_e_recusado(self):
         with self.assertRaises(ValueError):
@@ -364,6 +371,31 @@ class ImpressaoTest(unittest.TestCase):
             with open(os.path.join(pasta, "templates", tela), encoding="utf-8") as f:
                 html = f.read()
             self.assertIn("data-print", html)
+
+
+class ComissaoSemTetoTest(BaseCorrecoes):
+    """CT058 - RN005/RF006: comissão acima de 100% (base 1.000,00, vendas 2.000,00, 150%)."""
+
+    def test_calculo_com_comissao_de_150_por_cento(self):
+        r = regras.calcular("COMISSIONADO", 100000, vendas=200000, percentual_base=15000)
+        self.assertEqual((r["pct"], r["adicionais"], r["total"]), (15000, 300000, 400000))
+
+    def test_cadastro_e_folha_com_comissao_de_150_por_cento(self):
+        adm = self.cliente(self.admin)
+        r = self.post(adm, "/colaboradores/novo", {
+            "nome": "Comissao Alta", "data_nascimento": "1995-06-20", "data_inicio_contrato": "2026-01-01",
+            "nivel_acesso": "3", "tipo": "COMISSIONADO", "salario_base": "1000,00",
+            "percentual_comissao": "150,00"})
+        self.assertEqual(r.status_code, 302)
+        db = get_db()
+        c = db.execute("SELECT matricula, percentual_comissao_bp FROM colaborador WHERE nome='Comissao Alta'").fetchone()
+        self.assertEqual(c["percentual_comissao_bp"], 15000)
+        self.post(adm, "/folha/gerar", {"ano": 2026, "mes": 3})
+        p = db.execute("SELECT id FROM periodo WHERE ano=2026 AND mes=3").fetchone()["id"]
+        f = db.execute("SELECT id FROM folha WHERE periodo_id=? AND matricula=?", (p, c["matricula"])).fetchone()["id"]
+        self.post(adm, f"/folha/{p}/lancamentos", {f"vendas_{f}": "2.000,00"})
+        fo = db.execute("SELECT adicionais_centavos, total_centavos FROM folha WHERE id=?", (f,)).fetchone()
+        self.assertEqual((fo["adicionais_centavos"], fo["total_centavos"]), (300000, 400000))
 
 
 if __name__ == "__main__":

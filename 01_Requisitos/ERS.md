@@ -47,7 +47,7 @@
 | RN002 | O nome do colaborador é obrigatório. | Cliente |
 | RN003 | O salário base não pode ser negativo. | Cliente |
 | RN004 | O valor de vendas não pode ser negativo. | Cliente |
-| RN005 | O percentual de comissão não pode ser negativo. | Cliente |
+| RN005 | O percentual de comissão não pode ser negativo (não há limite máximo, conforme o T1). | Cliente |
 | RN006 | A quantidade produzida não pode ser negativa. | Cliente |
 | RN007 | O valor por unidade produzida não pode ser negativo. | Cliente |
 | RN008 | O salário final é calculado automaticamente pelo sistema, **sem meta, progressão, bônus ou teto**: Padrão = salário base; Comissionado = salário base + (vendas × percentual de comissão); Por Produção = salário base + (quantidade produzida × valor por unidade). | Cliente |
@@ -93,7 +93,7 @@ Situação possível: **Resolvido** (comportamento do cliente preservado), **Pen
 |---|---|
 | RF001–RF004 | Cadastrar os três tipos; matrícula gerada e exibida na lista; campos obrigatórios validados. |
 | RF005, RF018 | Lista exibe nome, tipo, salário e status; filtros combinados retornam somente o esperado. |
-| RF006, RN008 | Padrão: 3.000,00 → 3.000,00. Comissionado (3%), base 3.000,00: vendas 5.000,00 → total 3.150,00; vendas 4.999,99 → adicional 150,00 (arredondado) e total 3.150,00; percentual cadastrado de 15% é aplicado sem teto. Produção, base 1.000,00 e valor 2,50: 99 un → adicional 247,50 e total 1.247,50; 100 un → 250,00; 200 un → 500,00 (sem bônus). |
+| RF006, RN008 | Padrão: 3.000,00 → 3.000,00. Comissionado (3%), base 3.000,00: vendas 5.000,00 → total 3.150,00; vendas 4.999,99 → adicional 150,00 (arredondado) e total 3.150,00; percentual cadastrado de 15% é aplicado sem teto; comissão de 150% (base 1.000,00, vendas 2.000,00) → adicional 3.000,00 e total 4.000,00 (CT058). Produção, base 1.000,00 e valor 2,50: 99 un → adicional 247,50 e total 1.247,50; 100 un → 250,00; 200 un → 500,00 (sem bônus). |
 | RF019 (opcional) | Só com `REGIME_METAS=1`: vendas abaixo da meta → adicional 0,00; percentual sobe 1 ponto a cada R$ 2.000,00 acima da meta e nunca passa de 10%; produção abaixo de 100 un → 0,00. Validado pelo cliente somente após o aceite de D1. |
 | RF007, RF014 | Folha do mês lista todos com contrato vigente e o total confere com a soma dos salários finais. |
 | RF008, RF020 | Resumo mostra total, quantidade e total por categoria; relatório pode ser impresso. |
@@ -119,7 +119,7 @@ Casos de uso (UC) em `02_Analise/Casos_de_Uso.md`; casos de teste (CT) em `04_Te
 | RF003                 | UC001         | Colaborador, CalculoComissionado  | CT002                         | Implementado  | Lançamento mensal: Aceito (D2) em 29/10/2026 |
 | RF004                 | UC001         | Colaborador, CalculoProducao      | CT003                         | Implementado  | Lançamento mensal: Aceito (D2) em 29/10/2026 |
 | RF005, RF018          | UC002         | Colaborador (lista/filtros)       | CT009, CT010, CT011           | Implementado  | Homologação A3 |
-| RF006, RN008          | UC003         | `regras.py` (calculadores)        | CT015–CT019                   | Implementado  | Fórmulas = cliente; homologação A3 |
+| RF006, RN008          | UC003         | `regras.py` (calculadores)        | CT015–CT019, CT058            | Implementado  | Fórmulas = cliente; homologação A3 |
 | RF019, RN009–RN011    | UC003         | `regras.py` (modo com metas)      | CT035, CT045, CT054, CT055                  | Implementado (opcional) | Aceito (D1) em 30/10/2026 |
 | RF007, RF014, RN014   | UC003         | Folha, Periodo (`folha.py`)       | CT020, CT034                  | Implementado  | Aceito (D4) em 29/10/2026 |
 | RF008, RF020          | UC004         | Folha (relatório)                 | CT021, CT030                  | Implementado  | Homologação A3 |
