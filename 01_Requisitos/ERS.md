@@ -116,7 +116,7 @@ Casos de uso (UC) em `02_Analise/Casos_de_Uso.md`; casos de teste (CT) em `04_Te
 | Requisito             | Caso de Uso   | Classe / Módulo                   | Caso de Teste                 | Status        | Aceite do cliente |
 |---|---|---|---|---|---|
 | RF001, RF002          | UC001         | Colaborador (`colaboradores.py`)  | CT001, CT004, CT005, CT008, CT038 | Implementado | Matrícula automática: Aceito (D5) em 29/10/2026 |
-| RF003                 | UC001         | Colaborador, CalculoComissionado  | CT002                         | Implementado  | Lançamento mensal: Aceito (D2) em 29/10/2026 |
+| RF003                 | UC001         | Colaborador, CalculoComissionado  | CT002, CT058                  | Implementado  | Lançamento mensal: Aceito (D2) em 29/10/2026 |
 | RF004                 | UC001         | Colaborador, CalculoProducao      | CT003                         | Implementado  | Lançamento mensal: Aceito (D2) em 29/10/2026 |
 | RF005, RF018          | UC002         | Colaborador (lista/filtros)       | CT009, CT010, CT011           | Implementado  | Homologação A3 |
 | RF006, RN008          | UC003         | `regras.py` (calculadores)        | CT015–CT019, CT058            | Implementado  | Fórmulas = cliente; homologação A3 |
@@ -133,7 +133,7 @@ Casos de uso (UC) em `02_Analise/Casos_de_Uso.md`; casos de teste (CT) em `04_Te
 | RF016, RN012, RN013   | UC011         | Periodo, Folha                    | CT027, CT028, CT048                  | Implementado  | Aceito (D6) em 30/10/2026 |
 | RF017                 | UC012         | Folha (recibo)                    | CT029-A, CT029-M              | Implementado  | Aceito (D6) em 30/10/2026 |
 | RN001                 | UC001         | Banco (`AUTOINCREMENT`)           | CT008                         | Implementado  | Aceito (D5) em 29/10/2026 |
-| RN002–RN007           | UC001, UC010  | Validação (`regras.py`)           | CT004–CT007, CT038            | Implementado  | Homologação A3 |
+| RN002–RN007           | UC001, UC010  | Validação (`regras.py`)           | CT004–CT007, CT038, CT058     | Implementado  | Homologação A3 |
 | RN017, RN018          | UC008, UC003  | `auth.py`, `regras.py`            | CT001, CT015, CT022           | Implementado  | Aceito (D6) em 30/10/2026 |
 | RNF001                | UC001–UC012   | Interface (`templates/`)          | CT039                         | Implementado; resultado na seção final | Homologação A3 |
 | RNF002                | UC001, UC010  | Validação (`regras.py`, rotas)    | CT042, CT004–CT007, CT046, CT047            | Implementado  | Homologação A3 |
@@ -142,7 +142,7 @@ Casos de uso (UC) em `02_Analise/Casos_de_Uso.md`; casos de teste (CT) em `04_Te
 | RNF005                | UC008         | Segurança (`__init__.py`)         | CT024, CT025, CT032, CT033    | Implementado  | — (requisito da equipe) |
 | RNF006                | UC008         | `run.py`, `db.py` | CT037-A, CT037-M | Implementado; resultado na seção final | — (requisito da equipe) |
 | RNF007                | UC003         | `regras.py` (centavos)            | CT041, CT016, CT019           | Implementado  | — (requisito da equipe) |
-| RNF008                | —             | `regras.py` isolado; `coverage.py`| CT043                         | Implementado; cobertura <!--A:cobertura-->92,4%<!--/A--> (`04_Testes/evidencias/`) | — (requisito do PGQ) |
+| RNF008                | —             | `regras.py` isolado; `coverage.py`; `atualizar_documentos.py` | CT043, CT059   | Implementado; cobertura <!--A:cobertura-->92,4%<!--/A--> (`04_Testes/evidencias/`) | — (requisito do PGQ) |
 | RNF009                | —             | Python 3.10+ / Flask              | CT044                         | Verificado no Windows (`04_Testes/evidencias/`)  | — (requisito da equipe) |
 
 ## Resultado dos testes por requisito

@@ -25,3 +25,17 @@ O cliente declara que recebeu o Sistema de Folha de Pagamento identificado acima
 - [x] Homologado
 - [ ] Homologado com Ressalvas
 - [ ] Não Homologado
+
+## Alteração posterior à homologação
+O aceite do professor (25/11/2026, 22:26) refere-se ao commit `be6460a` (versão 1.3, tag `v1.3-A3`). Depois dele, a avaliação final de 26/11/2026 apontou dois defeitos, corrigidos na versão 1.3.1:
+
+| Item | Valor |
+|---|---|
+| Defeito 1 | BUG009: `parse_percentual` recusava comissão acima de 100%, regra que não existe no T1 (RN005 só proíbe negativos) |
+| Correção 1 | `app/regras.py` (teto removido), teste de regressão CT058 (`ComissaoSemTetoTest`) e documentos atualizados |
+| Defeito 2 | BUG010: o consolidador de métricas (`atualizar_documentos.py`) lia mal o log dos testes e publicava 1/58 casos aprovados e requisitos 0/39 |
+| Correção 2 | Leitor corrigido e métricas regeneradas; teste de regressão CT059 (`LeitorDeResultadosTest`) |
+| Versão e tag | 1.3.1, tag `v1.3.1-A3` |
+| Commit | <<PREENCHER: hash curto do commit final de conteúdo>> |
+| Data da correção | <<PREENCHER: data do commit>> |
+| Efeito sobre o aceite | Nenhum cálculo do cliente mudou: Padrão, Comissionado e Por Produção seguem as fórmulas do T1. A mudança só passa a aceitar percentuais acima de 100%; as métricas passam a refletir a execução real |

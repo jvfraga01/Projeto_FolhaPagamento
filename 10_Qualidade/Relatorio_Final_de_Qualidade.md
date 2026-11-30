@@ -8,10 +8,10 @@ Entregável 6.12 (Anexo I, item 14). Números copiados automaticamente das evid�
 | RF001–RF009 (cliente) | Implementados; cálculo pelas fórmulas do T1 | CT001–CT021 |
 | RF010–RF018, RF020, RF021 (equipe) | Implementados; funções extras aceitas em D2–D6 (29 e 30/10/2026) | `01_Requisitos/Registro_de_Aceite_de_Desvios.md` |
 | RF019 (modo opcional de metas) | Implementado, desligado por padrão; aceito (D1) em 30/10/2026 | CT035, CT045, CT054, CT055 |
-| RN001–RN018 | Implementadas; RN012 também no banco | CT027, CT028, CT048 |
-| RNF001 (interface) | Implementado; roteiro de usabilidade em `Testes_de_Aceitacao.md` seção C | CT039 |
+| RN001–RN018 | Implementadas; RN012 também no banco; RN005 só proíbe percentual negativo, sem teto de 100% (BUG009) | CT027, CT028, CT048, CT058 |
+| RNF001 (interface) | Implementado; roteiro de usabilidade executado e aprovado em 24/11/2026 (MM02, `Testes_de_Aceitacao.md` seção C) | CT039 |
 | RNF002–RNF005, RNF007 | Atendidos | CT024–CT033, CT040–CT042 |
-| RNF006 (dois cliques) | Implementado; execução manual em `Testes_de_Aceitacao.md` seção C | CT037-A, CT037-M |
+| RNF006 (início simples e persistência) | Implementado; execução manual aprovada em 24/11/2026 (MM01, `Testes_de_Aceitacao.md` seção C) | CT037-A, CT037-M |
 | RNF008 (cobertura ≥ 80%) | Atendido (valor na seção 3) | CT043 |
 | RNF009 (Windows) | Verificado no Windows 11 | CT044 |
 
@@ -45,10 +45,11 @@ pie title Situação dos casos de teste
 Defeitos e demais métricas: `Metricas_e_Indicadores.md` e `Registro_de_Defeitos.md`.
 
 ## 4. Evidências
-`04_Testes/evidencias/` (saída dos testes, cobertura, resumo), `Registro_de_Defeitos.md`, `Relatorio_de_Revisao_Tecnica.md`, `Ata_de_Revisao_Tecnica_A1.md`, `Evidencia_Controle_de_Versao.md` e `Historico_Git.md`, aceite dos desvios em `01_Requisitos/evidencias/`, `09_Homologacao/Testes_de_Aceitacao.md`.
+`04_Testes/evidencias/` (saída dos testes, cobertura, resumo), `Registro_de_Defeitos.md`, capturas dos testes manuais em `04_Testes/evidencias/Prints/`, `Relatorio_de_Revisao_Tecnica.md`, `Ata_de_Revisao_Tecnica_A1.md`, `Evidencia_Controle_de_Versao.md` e `Historico_Git.md`, aceite dos desvios em `01_Requisitos/evidencias/`, `09_Homologacao/Testes_de_Aceitacao.md`.
 
 ## 5. Conclusões
-- O sistema segue as fórmulas do cliente, tem autorização verificada no backend e folha fechada imutável também no banco.
+- O sistema segue as fórmulas do cliente, tem autorização verificada no backend e folha fechada imutável também no banco. A comissão não tem teto de 100%: só valores negativos são recusados (RN005, BUG009, CT058). O consolidador de métricas foi corrigido (BUG010, CT059) e as métricas desta página vêm da execução real dos testes.
 - As metas do PGQ (cobertura, críticos e altos abertos = 0) são atendidas conforme a tabela da seção 3.
-- Falta apenas o que depende de pessoas: registrar tempos, erros, notas e a situação final do MM02 (rodada B de 24/11/2026, capturas `MM02B_NN`); concluir as capturas pendentes da rodada B; e o commit e a tag finais. Homologação aceita por e-mail do professor em 25/11/2026 (22:26).
+- Testes manuais: o MM01 (CT037-M) e o MM02 (CT039) foram executados e **aprovados** na rodada B de 24/11/2026, por integrantes da equipe, com contas e perfis registrados em `Testes_de_Aceitacao.md` seção C. Ressalvas: o perfil Colaborador (nível 3) tem evidência da rodada preliminar de 11/11/2026, e o MM01 foi feito com a versão 1.3, antes da correção do BUG009; a reexecução no pacote final está registrada na mesma seção.
+- Homologação aceita por e-mail do professor em 25/11/2026 (22:26), para o commit `be6460a` (versão 1.3). A correção do BUG009 é posterior e está descrita em `09_Homologacao/Termo_de_Homologacao.md` (versão 1.3.1).
 - Limitações: SQLite com poucas escritas simultâneas, sem bloqueio por tentativas de login, verificação apenas no Windows.

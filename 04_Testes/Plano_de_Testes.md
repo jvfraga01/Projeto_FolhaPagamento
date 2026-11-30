@@ -46,7 +46,7 @@ Os critérios são avaliados **por ciclo**, para não misturar o que é da A1 co
 
 | Ciclo | Critério de saída |
 |---|---|
-| **A1 (planejamento + automação inicial)** | Plano e casos escritos (45 na A1; 57 na A3) com massa de dados e resultado esperado; casos marcados "Auto" implementados e aprovados na suíte; casos manuais com roteiro definido e marcados "execução planejada"; nenhum defeito crítico ou alto conhecido. |
+| **A1 (planejamento + automação inicial)** | Plano e casos escritos (45 na A1; 59 na A3) com massa de dados e resultado esperado; casos marcados "Auto" implementados e aprovados na suíte; casos manuais com roteiro definido e marcados "execução planejada"; nenhum defeito crítico ou alto conhecido. |
 | **A3 (execução final)** | Todos os casos executados (automáticos e manuais), com resultado obtido, data e responsável registrados; cobertura ≥ 80% medida com `coverage.py`; Registro de Defeitos e Relatório de Testes atualizados; nenhum defeito crítico ou alto aberto; ≥ 95% dos casos aprovados. |
 
 ## Conformidade com o cliente
@@ -56,7 +56,7 @@ Testes verdes comprovam o sistema apenas contra os critérios escritos. Para com
 - (D1 a D6) têm aceito registrado (29 e 30/10/2026); Teste aprovado + desvio aceito = "validado pelo cliente".
 
 ## Roteiro de Usabilidade (RNF001, CT039)
-**Participantes:** 2 integrantes da equipe (autorizado pelo professor em 23/11/2026, `09_Homologacao/evidencias/resposta_professor_23-11-2026.jpeg`): uma com conta **RH** (T1 a T5) e outra com conta **Financeiro** (T1, T4 e T5: o perfil só consulta, então T2 e T3 não se aplicam a ela). As tarefas T1 e T5 do perfil **Colaborador** (nível 3) são verificadas na rodada do CT037-M com uma conta nível 3. **Ambiente:** navegador moderno (o utilizado fica registrado em cada rodada), sistema iniciado com `python run.py`, massa de dados padrão. **Facilitador:** analista de testes (QA), que observa sem ajudar (na rodada B de 24/11/2026, o facilitador foi João Vitor Fraga).
+**Participantes:** 2 integrantes da equipe (autorizado pelo professor em 23/11/2026, `09_Homologacao/evidencias/resposta_professor_23-11-2026.jpeg`): uma com conta **RH** (T1 a T5) e outra com conta **Financeiro** (T1, T4 e T5: o perfil só consulta, então T2 e T3 não se aplicam a ela). As tarefas T1 e T5 do perfil **Colaborador** (nível 3) foram verificadas na rodada preliminar de 11/11/2026 (capturas `12_`, `13_`, `21_` e `22_`, conta nível 3 de Pedro Kolling); a rodada B de 24/11/2026 cobriu os perfis RH e Financeiro. **Ambiente:** navegador moderno (o utilizado fica registrado em cada rodada), sistema iniciado com `python run.py`, massa de dados padrão. **Facilitador:** analista de testes (QA), que observa sem ajudar (na rodada B de 24/11/2026, o facilitador foi João Vitor Fraga).
 
 | Tarefa | Perfil | Resultado esperado | Medida |
 |---|---|---|---|
@@ -77,7 +77,7 @@ Ver PGQ: ≥ 95% dos casos aprovados, 0 defeitos críticos e 100% dos requisitos
 
 ## Situação atual
 - Suíte automatizada: <!--A:testes-->74<!--/A--> testes na última execução (<!--A:resultado-->OK, nenhum teste falhou<!--/A-->, <!--A:data-->17/11/2026 19:08<!--/A-->, <!--A:ambiente-->3.13.3 / Windows-11-10.0.26200-SP0<!--/A-->) e cobertura de <!--A:cobertura-->92,4%<!--/A--> sobre `app/`. Detalhes: `04_Testes/Relatorio_de_Testes.md`.
-- Dos 57 casos, **os marcados "Auto" estão automatizados**; o CT037-M (linha MM01) e o CT039 (linha MM02) foram executados na rodada B de 24/11/2026 (capturas `MM01B_NN` e `MM02B_NN`), que substitui a rodada preliminar de 11/11/2026. **Falta registrar tempos, erros, notas e a situação final do MM02** (campos pendentes em `09_Homologacao/Testes_de_Aceitacao.md`). O CT043 (cobertura) e o CT044 (Windows) são executados por `gerar_cobertura.py`.
+- Dos 59 casos, **os marcados "Auto" estão automatizados**; o CT037-M (linha MM01) e o CT039 (linha MM02) foram executados e aprovados na rodada B de 24/11/2026 (capturas `MM01B_NN` e `MM02B_NN`), que substitui a rodada preliminar de 11/11/2026; tempos, erros, notas e situação final estão em `09_Homologacao/Testes_de_Aceitacao.md`. O CT043 (cobertura) e o CT044 (Windows) são executados por `gerar_cobertura.py`.
 - Casos por tipo, aprovados e requisitos atendidos: `10_Qualidade/Metricas_e_Indicadores.md` (calculado das evidências).
 - Aceite do cliente para os desvios D1 a D6: registrado em 29 e 30/10/2026 (ver Registro de Aceite).
 

@@ -34,7 +34,7 @@ Rodada B, aplicada em 24/11/2026 por integrantes da equipe. Medidas esperadas co
 |---|---|---|---|---|---|---|---|---|
 | P1 | RH | 2 | T1. Entrar e trocar a própria senha | ≤ 2 min; ≤ 1 erro | Sim | 1 min | 0 | MM02B_01 a 03 |
 | P1 | RH | 2 | T2. Cadastrar colaborador Comissionado | ≤ 3 min; ≤ 2 erros | Sim | 1 min | 0 | MM02B_04 e 05 |
-| P1 | RH | 2 | T3. Gerar a folha, lançar vendas e consultar o resumo | ≤ 5 min; ≤ 2 erros | Sim | 3 min | 0 | MM02B_06 a 10;|
+| P1 | RH | 2 | T3. Gerar a folha, lançar vendas e consultar o resumo | ≤ 5 min; ≤ 2 erros | Sim | 3 min | 0 | MM02B_06 a 10 |
 | P1 | RH | 2 | T4. Filtrar a folha por tipo e salário máximo | ≤ 2 min; ≤ 1 erro | Sim | 1 min | 0 | MM02B_11 a 14 |
 | P1 | RH | 2 | T5. Abrir e imprimir o próprio recibo de mês fechado | ≤ 2 min; ≤ 1 erro | Sim | 1 min | 0 | MM02B_15 a 17; o fechamento do mês não foi capturado |
 | P2 | Financeiro | 4 | T1. Entrar e trocar a própria senha | ≤ 2 min; ≤ 1 erro | Sim | 1 min | 0 | MM02B_20 a 23 |
@@ -43,12 +43,12 @@ Rodada B, aplicada em 24/11/2026 por integrantes da equipe. Medidas esperadas co
 | P2 | Financeiro | 4 | T4. Filtrar a folha por tipo e salário máximo | ≤ 2 min; ≤ 1 erro | Sim | 1 min | 0 | MM02B_24 a 27 |
 | P2 | Financeiro | 4 | T5. Abrir e imprimir o próprio recibo de mês fechado | ≤ 2 min; ≤ 1 erro | Sim | 1 min | 0 | MM02B_29 a 31 (recibo de Dezembro/2026; a preparação está em MM02B_28) |
 
-**Perfil Colaborador (nível 3)**: T1 e T5 com uma conta nível 3. Verificação do Plano, fora do critério dos 2 participantes.
+**Perfil Colaborador (nível 3)**: T1 e T5 com uma conta nível 3. Verificação do Plano, fora do critério dos 2 participantes. A rodada B não repetiu este perfil; a evidência vem da **rodada preliminar de 11/11/2026** (capturas `12_` a `22_` em `04_Testes/evidencias/Prints/`, descritas em `Sequencia_das_Evidencias_MM01_MM02.md`), na qual a conta de matrícula 2 (Pedro Kolling) tinha nível 3 (menu "Pedro Kolling (Comum)"). As capturas `MM02B_15` a `17` mostram a conta de RH (matrícula 2 da rodada B) e **não** são evidência do nível 3.
 
-| Perfil | Conta usada (matrícula) | Tarefa | Resultado | Capturas |
+| Perfil | Conta usada | Tarefa | Resultado | Capturas |
 |---|---|---|---|---|
-| Colaborador | 3 (Joao, nível 3) | T1. Entrar e trocar a própria senha | senha alterada com sucesso 2min | MM01B_04 a MM01B_06 |
-| Colaborador | 3 (Joao, nível 3) | T5. Abrir e imprimir o próprio recibo de mês fechado | imprimiu  e 17 seg. | MM02B_15 a MM02B_17 |
+| Colaborador | Matrícula 2, Pedro Kolling, nível 3 (rodada preliminar de 11/11/2026) | T1. Entrar e trocar a própria senha | Captura 12: aviso "Por segurança, troque a senha inicial antes de continuar". Captura 13: "Minhas folhas" vazia. Tempo e erros: não registrados na rodada preliminar | `12_MM02_colaborador_troca_senha_inicial`, `13_MM02_colaborador_minhas_folhas_vazio` |
+| Colaborador | Matrícula 2, Pedro Kolling, nível 3 (rodada preliminar de 11/11/2026) | T5. Abrir e imprimir o próprio recibo de mês fechado | Recibo na tela e visualização de impressão exibidos. Tempo e erros: não registrados na rodada preliminar | `21_MM02_T5_recibo_na_tela_Pedro_Kolling`, `22_MM02_T5_impressao_recibo_21h55` |
 
 **Resumo por participante**
 
@@ -59,3 +59,17 @@ Rodada B, aplicada em 24/11/2026 por integrantes da equipe. Medidas esperadas co
 | Média | | 5,0 |
 
 Critério de aprovação: todas as tarefas aplicáveis ao perfil de cada participante (RH: T1 a T5; Financeiro: T1, T4 e T5) concluídas sem ajuda, dentro dos limites de tempo e de erros do Plano, e nota média ≥ 4. Resultado: Aprovado.
+
+### Reexecução do CT037-M no pacote final (regressão, versão 1.3.1)
+
+A rodada B (MM01) foi feita em 24/11/2026 com o ZIP da branch `develop` da versão 1.3, antes da correção do BUG009 (comissão sem teto de 100%). Esta reexecução repete o CT037-M com o **ZIP executável final** (`07_Executavel/`), em pasta vazia, e confere o caso do BUG009 na tela. Não substitui o MM01: complementa, para que a versão entregue seja a versão testada. Passo a passo em `04_Testes/evidencias/Sequencia_das_Evidencias_MM01C.md` (a criar com as capturas).
+
+| Campo | Valor |
+|---|---|
+| Versão e pacote testados | <<PREENCHER: versão (1.3.1) e nome do ZIP de `07_Executavel/` usado>> |
+| Data e hora | <<PREENCHER: data e hora da execução>> |
+| Executor | <<PREENCHER: nome de quem executou>> |
+| Ambiente | <<PREENCHER: sistema operacional, versão do Python e navegador>> |
+| Pasta usada | <<PREENCHER: pasta vazia onde o ZIP foi descompactado>> |
+| Resultado do CT037-M (iniciar, trocar a senha, cadastrar, fechar, reabrir, colaborador continua na lista) | <<PREENCHER: Aprovado ou Reprovado, com as capturas MM01C_NN>> |
+| Conferência do BUG009 (Comissionado, base 1.000,00, comissão 150,00; vendas 2.000,00 → adicional 3.000,00 e total 4.000,00) | <<PREENCHER: valores vistos na tela e capturas>> |

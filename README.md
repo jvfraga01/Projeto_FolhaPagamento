@@ -3,7 +3,7 @@
 Sistema de Folha de Pagamento desenvolvido para o Trabalho Integrador (A1 e A3) da unidade curricular
 **Garantia da Qualidade de Software**.
 
-**Equipe:** João Vitor Fraga, Pedro Kolling, Yuri Soares e Luiggi Bortolini · **Versão:** 1.3 (A3) · **Linguagem:** Python 3 + Flask + SQLite
+**Equipe:** João Vitor Fraga, Pedro Kolling, Yuri Soares e Luiggi Bortolini · **Versão:** 1.3.1 (A3) · **Linguagem:** Python 3 + Flask + SQLite
 
 ## Como usar (resumo)
 1. Instale o Python 3.10+ (python.org), marcando "Add Python to PATH".
@@ -19,7 +19,7 @@ Comandos de terminal, requisitos e solução de problemas: [`05_Codigo_Fonte/INS
 | `01_Requisitos` | Documento de Visão, ERS (com rastreabilidade), Registro de Aceite de Desvios | A1 |
 | `02_Analise` | Casos de Uso, diagramas UML | A1 |
 | `03_Projeto` | Arquitetura, planejamento (EAP, cronograma, responsabilidades) | A1 |
-| `04_Testes` | Plano de Testes, Casos de Teste (58) | A1 |
+| `04_Testes` | Plano de Testes, Casos de Teste (59) | A1 |
 | `05_Codigo_Fonte` | Sistema, testes automatizados, instruções | A1 (estrutura) / A3 |
 | `06_Banco_Dados` | Script do banco | A3 |
 | `07_Executavel` | Dispensado pelo professor (ver README da pasta) | A3 |
@@ -32,7 +32,7 @@ Os diagramas estão em **Mermaid** (aparecem prontos no GitHub e no VS Code com 
 
 ## Repositório e histórico
 - URL do repositório: https://github.com/jvfraga01/Projeto_FolhaPagamento.git
-- Tags de entrega: `v1.2-A1` (A1) e `v1.3-A3` (A3)
+- Tags de entrega: `v1.2-A1` (A1), `v1.3-A3` (A3, homologada em 25/11/2026) e `v1.3.1-A3` (A3 final, com a correção do BUG009)
 - Evidência do histórico (log, autores, datas, tags): [`10_Qualidade/Evidencia_Controle_de_Versao.md`](10_Qualidade/Evidencia_Controle_de_Versao.md)
 
 ## Regra de cálculo

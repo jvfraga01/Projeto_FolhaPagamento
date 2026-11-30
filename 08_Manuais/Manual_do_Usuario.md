@@ -1,6 +1,6 @@
 # Manual do Usuário — Sistema de Folha de Pagamento
 
-Versão do sistema: 1.3 (A3). As telas são descritas em texto.
+Versão do sistema: 1.3.1 (A3). As telas são descritas em texto.
 
 ## 1. Introdução
 O sistema calcula e controla a folha de pagamento mensal de uma empresa pequena. Existem três perfis:

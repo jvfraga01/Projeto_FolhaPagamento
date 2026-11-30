@@ -1,7 +1,7 @@
 # Registro de Defeitos
 
 Modelo: Anexo I, itens 9 e 20. Fluxo do PGQ: **Novo → Em_Correcao → Corrigido → Homologado → Fechado**. Status adicional: **Não procede** (comportamento esperado, justificado e coberto por teste).
-Origem: avaliações A3 de 10/11/2026 e 11/11/2026 (leitura de código e execução). "Corrigido" = correção no código com teste de regressão aprovado na suíte. "Responsável" = papel de desenvolvimento conforme `03_Projeto/Planejamento_do_Projeto.md` (João Vitor Fraga, arquiteto/desenvolvedor).
+Origem: avaliações A3 de 10/11/2026 e 11/11/2026 (leitura de código e execução) e avaliação final de 26/11/2026 (BUG009, leitura estática de `app/regras.py`). "Corrigido" = correção no código com teste de regressão aprovado na suíte. "Responsável" = papel de desenvolvimento conforme `03_Projeto/Planejamento_do_Projeto.md` (João Vitor Fraga, arquiteto/desenvolvedor).
 
 | ID | Descrição | Severidade | Prioridade | Status | Responsável | Abertura | Correção | Solução aplicada | Teste |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,5 +14,6 @@ Origem: avaliações A3 de 10/11/2026 e 11/11/2026 (leitura de código e execuç
 | BUG007 | `parse_reais("1.5000")` e `"01.500"` viravam R$ 1,50 sem aviso (mesma família do BUG001). | Média | Alta | Corrigido | João Vitor Fraga | 11/11/2026 | 11/11/2026 | Ponto sem vírgula só vale como milhar (grupos de 3 dígitos) ou decimal de até 2 casas; o restante é recusado. | CT046 |
 | BUG008 | O pacote de entrega continha `instance/secret.key`, `folha.db`, `.coverage`, `htmlcov/` e `__pycache__/`. | Média | Alta | Corrigido | João Vitor Fraga | 11/11/2026 | 11/11/2026 | `empacotar_entrega.py` monta o ZIP sem esses itens. A chave local é regenerada ao apagar `instance/`. | Processo (conferir o conteúdo do ZIP) |
 | BUG009 | `regras.parse_percentual` recusava comissão acima de 100% ("O percentual não pode passar de 100%"), regra que não existe no T1: RN005 só proíbe percentual negativo. Base 1.000,00, vendas 2.000,00 e comissão de 150% não podia ser cadastrada. | Alta | Alta | Corrigido | João Vitor Fraga | 26/11/2026 | <<PREENCHER: data da correção>> | Teto removido de `parse_percentual`; negativos continuam recusados. Formulário, banco (`CHECK >= 0`) e cálculo já aceitavam o valor. | CT058 |
+| BUG010 | `atualizar_documentos.py` lia mal o log dos testes: um teste com docstring ocupa duas linhas no `unittest -v` e o log do `pytest` sem `-v` não traz nomes; os casos viravam "reprovados" (1/58 = 1,7%, requisitos 0/39) e o total saía como "?" nas métricas, apesar de todos os testes passarem. | Média | Alta | Corrigido | João Vitor Fraga | 26/11/2026 | <<PREENCHER: data da correção>> | `testes_passados` junta o nome do teste com o "... ok" da linha seguinte; `testes_do_codigo` serve de reserva quando o log só traz o total; `contar_testes` lê "Ran N tests" e "N passed". | CT059 |
 
 Resumo, taxa de correção e densidade: `10_Qualidade/Metricas_e_Indicadores.md` (calculado do quadro acima).
