@@ -8,7 +8,7 @@ Entregável 6.11 (Anexo I, item 13).
 | Versão homologada | 1.3 (A3), tag `v1.3-A3` |
 | Commit | `be6460a` (citado no e-mail como `be6460`) |
 | Data do commit homologado | 25/11/2026 21:47:11 -0300 |
-| Resultado informado no pedido | 74 testes automatizados OK, cobertura 92,4% (arredondada para 92% no e-mail), critérios de aceitação AC01 a AC06 aprovados |
+| Resultado informado no pedido | 80 testes automatizados OK, cobertura 92% , critérios de aceitação AC01 a AC06 aprovados |
 | Data da homologação (resposta do professor) | 25/11/2026 22:26 |
 | Cliente / responsável | Prof. Paulo Cesar Furlanetto Marques |
 | Equipe | João Vitor Fraga, Pedro Kolling, Yuri Soares e Luiggi Bortolini |

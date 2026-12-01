@@ -6,6 +6,8 @@ test_banco_recusa_reabrir_e_apagar_periodo_fechado (tests.test_correcoes_a3.Banc
 test_periodo_aberto_continua_aceitando_novos_colaboradores (tests.test_correcoes_a3.BancoFolhaFechadaTest.test_periodo_aberto_continua_aceitando_novos_colaboradores) ... ok
 test_cadastro_com_ponto_de_milhar_grava_valor_correto (tests.test_correcoes_a3.CadastroMilharTest.test_cadastro_com_ponto_de_milhar_grava_valor_correto) ... ok
 test_cadastro_com_texto_no_lugar_de_numero_e_recusado (tests.test_correcoes_a3.CadastroMilharTest.test_cadastro_com_texto_no_lugar_de_numero_e_recusado) ... ok
+test_cadastro_e_folha_com_comissao_de_150_por_cento (tests.test_correcoes_a3.ComissaoSemTetoTest.test_cadastro_e_folha_com_comissao_de_150_por_cento) ... ok
+test_calculo_com_comissao_de_150_por_cento (tests.test_correcoes_a3.ComissaoSemTetoTest.test_calculo_com_comissao_de_150_por_cento) ... ok
 test_editar_atualiza_cadastro_e_preserva_mes_fechado (tests.test_correcoes_a3.EdicaoTest.test_editar_atualiza_cadastro_e_preserva_mes_fechado) ... ok
 test_editar_com_dado_invalido_nao_grava (tests.test_correcoes_a3.EdicaoTest.test_editar_com_dado_invalido_nao_grava) ... ok
 test_ultimo_administrador_ativo_nao_perde_o_nivel (tests.test_correcoes_a3.EdicaoTest.test_ultimo_administrador_ativo_nao_perde_o_nivel) ... ok
@@ -18,9 +20,14 @@ test_trocar_a_senha_libera_o_acesso (tests.test_correcoes_a3.ForcaTrocaSenhaTest
 test_css_de_impressao_oculta_menu_e_botoes (tests.test_correcoes_a3.ImpressaoTest.test_css_de_impressao_oculta_menu_e_botoes) ... ok
 test_tela_de_lancamentos_em_mes_aberto_e_fechado (tests.test_correcoes_a3.LancamentosTest.test_tela_de_lancamentos_em_mes_aberto_e_fechado) ... ok
 test_texto_no_lugar_de_numero_nao_salva_nada (tests.test_correcoes_a3.LancamentosTest.test_texto_no_lugar_de_numero_nao_salva_nada) ... ok
+test_reserva_lista_os_testes_do_codigo_quando_o_log_nao_tem_nomes (tests.test_correcoes_a3.LeitorDeResultadosTest.test_reserva_lista_os_testes_do_codigo_quando_o_log_nao_tem_nomes) ... ok
+test_teste_com_docstring_ocupa_duas_linhas_e_conta_como_passado (tests.test_correcoes_a3.LeitorDeResultadosTest.test_teste_com_docstring_ocupa_duas_linhas_e_conta_como_passado) ... ok
+test_total_do_unittest_e_do_pytest_sem_v_nunca_vira_interrogacao (tests.test_correcoes_a3.LeitorDeResultadosTest.test_total_do_unittest_e_do_pytest_sem_v_nunca_vira_interrogacao) ... ok
 test_lista_de_colaboradores_para_rh_e_financeiro (tests.test_correcoes_a3.ListaEReciboTest.test_lista_de_colaboradores_para_rh_e_financeiro) ... ok
 test_recibo_mostra_os_campos_e_o_botao_imprimir (tests.test_correcoes_a3.ListaEReciboTest.test_recibo_mostra_os_campos_e_o_botao_imprimir) ... ok
 test_formato_ambiguo_e_recusado (tests.test_correcoes_a3.MilharTest.test_formato_ambiguo_e_recusado) ... ok
+test_percentual_acima_de_100_e_aceito (tests.test_correcoes_a3.MilharTest.test_percentual_acima_de_100_e_aceito)
+RN005 do T1 s� pro�be percentual negativo; n�o h� teto de 100%. ... ok
 test_percentual_com_ponto (tests.test_correcoes_a3.MilharTest.test_percentual_com_ponto) ... ok
 test_ponto_de_milhar_sem_virgula (tests.test_correcoes_a3.MilharTest.test_ponto_de_milhar_sem_virgula) ... ok
 test_ponto_decimal_e_virgula_continuam_validos (tests.test_correcoes_a3.MilharTest.test_ponto_decimal_e_virgula_continuam_validos) ... ok
@@ -77,7 +84,7 @@ test_producao_com_meta_e_bonus (tests.test_sistema.RegimeMetasTest.test_producao
 test_progressao_1_ponto_a_cada_2_mil_e_teto_de_10 (tests.test_sistema.RegimeMetasTest.test_progressao_1_ponto_a_cada_2_mil_e_teto_de_10) ... ok
 
 ----------------------------------------------------------------------
-Ran 74 tests in 58.543s
+Ran 80 tests in 57.834s
 
 OK
 ```

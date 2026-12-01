@@ -5,9 +5,9 @@
 | Campo | Valor |
 |---|---|
 | Data e hora | 24/11/2026, de 20:41 (MM01B_01) a 21:09 (MM02B_31), lidas no relógio do Windows e no nome dos arquivos |
-| Executor do MM01 | Pedro Kolling (o console mostra `C:\Users\pedro\AppData\Local...`)>> |
-| P1 (RH, matrícula 2, Pedro Kolling) | <<PREENCHER: quem operou como P1. `Testes_de_Aceitacao.md` diz Yuri usando a conta de Pedro Kolling; confirme e deixe os dois arquivos iguais>> |
-| P2 (Financeiro, matrícula 4, Yuri) | <<PREENCHER: quem operou como P2. `Testes_de_Aceitacao.md` diz Pedro usando a conta de Yuri; confirme e deixe os dois arquivos iguais>> |
+| Executor do MM01 | Pedro Kolling (o console mostra `C:\Users\pedro\AppData\Local...`) |
+| P1 (RH, matrícula 2, Pedro Kolling) | <<PREENCHER: quem operou como P1. `Testes_de_Aceitacao.md` diz Yuri usando a conta de Pedro Kolling; confirme e deixe os dois arquivos iguais |
+| P2 (Financeiro, matrícula 4, Yuri) | <<PREENCHER: quem operou como P2. `Testes_de_Aceitacao.md` diz Pedro usando a conta de Yuri; confirme e deixe os dois arquivos iguais |
 | Facilitador do MM02 | João Vitor Fraga |
 | Windows | Windows 11 |
 | Navegador | Opera GX e LVL8 |
