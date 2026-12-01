@@ -142,7 +142,7 @@ Casos de uso (UC) em `02_Analise/Casos_de_Uso.md`; casos de teste (CT) em `04_Te
 | RNF005                | UC008         | Segurança (`__init__.py`)         | CT024, CT025, CT032, CT033    | Implementado  | — (requisito da equipe) |
 | RNF006                | UC008         | `run.py`, `db.py` | CT037-A, CT037-M | Implementado; resultado na seção final | — (requisito da equipe) |
 | RNF007                | UC003         | `regras.py` (centavos)            | CT041, CT016, CT019           | Implementado  | — (requisito da equipe) |
-| RNF008                | —             | `regras.py` isolado; `coverage.py`; `atualizar_documentos.py` | CT043, CT059   | Implementado; cobertura <!--A:cobertura-->92,4%<!--/A--> (`04_Testes/evidencias/`) | — (requisito do PGQ) |
+| RNF008                | —             | `regras.py` isolado; `coverage.py`; `atualizar_documentos.py` | CT043, CT059   | Implementado; cobertura <!--A:cobertura-->92%<!--/A--> (`04_Testes/evidencias/`) | — (requisito do PGQ) |
 | RNF009                | —             | Python 3.10+ / Flask              | CT044                         | Verificado no Windows (`04_Testes/evidencias/`)  | — (requisito da equipe) |
 
 ## Resultado dos testes por requisito
@@ -151,43 +151,43 @@ Gerado por `05_Codigo_Fonte/atualizar_documentos.py` a partir de `04_Testes/Caso
 <!--AUTO:resultado_requisitos-->
 | Requisito | Casos de teste | Resultado obtido | Status final |
 |---|---|---|---|
-| RF001 | CT001, CT047 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF002 | CT001 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF003 | CT002 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF004 | CT003 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF005 | CT009 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF006 | CT015, CT016, CT017, CT018, CT019 | 5 de 5 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF007 | CT020 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF008 | CT021 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF009 | CT012, CT050 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF010 | CT022, CT037-A, CT037-M, CT052 | 4 de 4 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF011 | CT023, CT049, CT052 | 3 de 3 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF012 | CT024, CT026 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF013 | CT013, CT014, CT036, CT056 | 4 de 4 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF014 | CT020, CT056, CT057 | 3 de 3 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF015 | CT020, CT051 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF016 | CT027 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF017 | CT029-A, CT029-M | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF018 | CT010, CT011 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF019 | CT054, CT055 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF020 | CT030 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RF021 | CT052 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN001 | CT008 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN002 | CT004 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN003 | CT005, CT038, CT046 | 3 de 3 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN004 | CT006 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN005 | CT006 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN006 | CT007 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN007 | CT007 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN008 | CT015, CT016, CT017, CT018, CT019 | 5 de 5 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN009 | CT045 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN010 | CT054 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN011 | CT035, CT055 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN012 | CT027, CT048 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN013 | CT028, CT048 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN014 | CT034, CT057 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN015 | CT025 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN016 | CT050, CT056 | 2 de 2 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN017 | CT049 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
-| RN018 | CT015 | 1 de 1 caso(s) aprovado(s) (17/11/2026 19:08) | Atendido |
+| RF001 | CT001, CT047 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF002 | CT001 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF003 | CT002, CT058 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF004 | CT003 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF005 | CT009 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF006 | CT015, CT016, CT017, CT018, CT019, CT058 | 6 de 6 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF007 | CT020 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF008 | CT021 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF009 | CT012, CT050 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF010 | CT022, CT037-A, CT037-M, CT052 | 4 de 4 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF011 | CT023, CT049, CT052 | 3 de 3 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF012 | CT024, CT026 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF013 | CT013, CT014, CT036, CT056 | 4 de 4 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF014 | CT020, CT056, CT057 | 3 de 3 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF015 | CT020, CT051 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF016 | CT027 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF017 | CT029-A, CT029-M | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF018 | CT010, CT011 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF019 | CT054, CT055 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF020 | CT030 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RF021 | CT052 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN001 | CT008 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN002 | CT004 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN003 | CT005, CT038, CT046 | 3 de 3 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN004 | CT006 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN005 | CT006, CT058 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN006 | CT007 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN007 | CT007 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN008 | CT015, CT016, CT017, CT018, CT019 | 5 de 5 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN009 | CT045 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN010 | CT054 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN011 | CT035, CT055 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN012 | CT027, CT048 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN013 | CT028, CT048 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN014 | CT034, CT057 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN015 | CT025 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN016 | CT050, CT056 | 2 de 2 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN017 | CT049 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
+| RN018 | CT015 | 1 de 1 caso(s) aprovado(s) (30/11/2026 21:12) | Atendido |
 <!--/AUTO-->

@@ -1,7 +1,7 @@
 # Testes de Aceitação
 
 Entregável 6.5: cenário testado, resultado esperado, resultado obtido e situação final.
-Os cenários são os critérios de aceitação do cliente (T1, seção 9). Os resultados referem-se à última execução da suíte automatizada: <!--A:testes-->74<!--/A--> testes, <!--A:resultado-->OK, nenhum teste falhou<!--/A-->, em <!--A:data-->17/11/2026 19:08<!--/A--> (`04_Testes/evidencias/saida_unittest.md`), executor <!--A:executor-->João Vitor Fraga<!--/A-->. Se a suíte falhar, a situação das linhas abaixo deixa de valer.
+Os cenários são os critérios de aceitação do cliente (T1, seção 9). Os resultados referem-se à última execução da suíte automatizada: <!--A:testes-->80<!--/A--> testes, <!--A:resultado-->OK, nenhum teste falhou<!--/A-->, em <!--A:data-->30/11/2026 21:12<!--/A--> (`04_Testes/evidencias/saida_unittest.md`), executor <!--A:executor-->Yuri Soares Dutra<!--/A-->. Se a suíte falhar, a situação das linhas abaixo deixa de valer.
 
 | ID | Cenário | Esperado | Obtido (valores verificados pelas asserções) | Situação | Casos |
 |---|---|---|---|---|---|

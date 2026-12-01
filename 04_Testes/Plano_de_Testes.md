@@ -76,7 +76,7 @@ Testes verdes comprovam o sistema apenas contra os critérios escritos. Para com
 Ver PGQ: ≥ 95% dos casos aprovados, 0 defeitos críticos e 100% dos requisitos atendidos.
 
 ## Situação atual
-- Suíte automatizada: <!--A:testes-->74<!--/A--> testes na última execução (<!--A:resultado-->OK, nenhum teste falhou<!--/A-->, <!--A:data-->17/11/2026 19:08<!--/A-->, <!--A:ambiente-->3.13.3 / Windows-11-10.0.26200-SP0<!--/A-->) e cobertura de <!--A:cobertura-->92,4%<!--/A--> sobre `app/`. Detalhes: `04_Testes/Relatorio_de_Testes.md`.
+- Suíte automatizada: <!--A:testes-->80<!--/A--> testes na última execução (<!--A:resultado-->OK, nenhum teste falhou<!--/A-->, <!--A:data-->30/11/2026 21:12<!--/A-->, <!--A:ambiente-->3.14.5 / Windows-11-10.0.26300-SP0<!--/A-->) e cobertura de <!--A:cobertura-->92%<!--/A--> sobre `app/`. Detalhes: `04_Testes/Relatorio_de_Testes.md`.
 - Dos 59 casos, **os marcados "Auto" estão automatizados**; o CT037-M (linha MM01) e o CT039 (linha MM02) foram executados e aprovados na rodada B de 24/11/2026 (capturas `MM01B_NN` e `MM02B_NN`), que substitui a rodada preliminar de 11/11/2026; tempos, erros, notas e situação final estão em `09_Homologacao/Testes_de_Aceitacao.md`. O CT043 (cobertura) e o CT044 (Windows) são executados por `gerar_cobertura.py`.
 - Casos por tipo, aprovados e requisitos atendidos: `10_Qualidade/Metricas_e_Indicadores.md` (calculado das evidências).
 - Aceite do cliente para os desvios D1 a D6: registrado em 29 e 30/10/2026 (ver Registro de Aceite).

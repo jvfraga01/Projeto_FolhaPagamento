@@ -8,20 +8,20 @@ Fórmulas: casos aprovados ÷ executados; requisitos atendidos = RF e RN com ao 
 <!--AUTO:metricas-->
 | Métrica (PGQ) | Meta | Resultado | Como foi calculado |
 |---|---|---|---|
-| Cobertura de testes | ≥ 80% | **92,4%** (meta atingida) | `coverage report`, 634 linhas, 48 sem cobertura (17/11/2026 19:08) |
-| Testes automatizados | — | **74** executados: OK, nenhum teste falhou | `evidencias/saida_unittest.md` |
-| Casos de teste planejados | — | **57** códigos em 59 linhas | `Casos_de_Teste.md` (57 Auto, 2 Manual) |
-| Casos executados | — | **58** de 59 linhas | Auto executados na suíte + manuais com resultado em `Testes_de_Aceitacao.md` |
-| Casos aprovados ÷ executados | ≥ 95% | **100,0%** (58/58) | Auto: todos os testes citados no caso passaram no log; manuais aprovados |
+| Cobertura de testes | ≥ 80% | **92%** (meta atingida) | `coverage report`, 631 linhas, 48 sem cobertura (30/11/2026 21:12) |
+| Testes automatizados | — | **80** executados: OK, nenhum teste falhou | `evidencias/saida_unittest.md` |
+| Casos de teste planejados | — | **59** códigos em 61 linhas | `Casos_de_Teste.md` (59 Auto, 2 Manual) |
+| Casos executados | — | **61** de 61 linhas | Auto executados na suíte + manuais com resultado em `Testes_de_Aceitacao.md` |
+| Casos aprovados ÷ executados | ≥ 95% | **100,0%** (61/61) | Auto: todos os testes citados no caso passaram no log; manuais aprovados |
 | Requisitos atendidos | 100% | **100,0%** (39/39 RF e RN) | RF/RN com ao menos um caso aprovado; sem caso aprovado: nenhum |
-| Defeitos encontrados | acompanhar | **8** | `Registro_de_Defeitos.md` |
-| Defeitos corrigidos | 100% dos críticos e altos | **7** de 8 | críticos/altos abertos: nenhum |
-| Densidade de defeitos | acompanhar | **0,21** defeitos por requisito | defeitos ÷ 39 RF/RN |
+| Defeitos encontrados | acompanhar | **10** | `Registro_de_Defeitos.md` |
+| Defeitos corrigidos | 100% dos críticos e altos | **9** de 10 | críticos/altos abertos: nenhum |
+| Densidade de defeitos | acompanhar | **0,26** defeitos por requisito | defeitos ÷ 39 RF/RN |
 
 ```mermaid
 pie title Situação dos casos de teste
-    "Aprovados" : 58
+    "Aprovados" : 61
     "Reprovados" : 0
-    "Não executados" : 1
+    "Não executados" : 0
 ```
 <!--/AUTO-->
