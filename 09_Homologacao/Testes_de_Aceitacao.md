@@ -59,3 +59,20 @@ Rodada B, aplicada em 24/11/2026 por integrantes da equipe. Medidas esperadas co
 | Média | | 5,0 |
 
 Critério de aprovação: todas as tarefas aplicáveis ao perfil de cada participante (RH: T1 a T5; Financeiro: T1, T4 e T5) concluídas sem ajuda, dentro dos limites de tempo e de erros do Plano, e nota média ≥ 4. Resultado: Aprovado.
+<<<<<<< Updated upstream
+=======
+
+### Reexecução do CT037-M no pacote final (regressão, versão 1.3.1)
+
+A rodada B (MM01) foi feita em 24/11/2026 com o ZIP da branch `develop` da versão 1.3, antes da correção do BUG009 (comissão sem teto de 100%). Esta reexecução repete o CT037-M com o **ZIP executável final** (`07_Executavel/`), em pasta vazia, e confere o caso do BUG009 na tela. Não substitui o MM01: complementa, para que a versão entregue seja a versão testada. Passo a passo em `04_Testes/evidencias/Sequencia_das_Evidencias_MM01C.md`.
+
+| Campo | Valor |
+|---|---|
+| Versão e pacote testados | <<PREENCHER: versão (1.3.1) e nome do ZIP de `07_Executavel/` usado>> |
+| Data e hora | 02/12/2026, das 19:22 às 19:31 |
+| Executor | João Vitor Fraga|
+| Ambiente | Windows 11, Python 3.12.10, Google Chrome 159.0.8154.33 |
+| Pasta usada | C:\Teste_MMC |
+| Resultado do CT037-M (iniciar, trocar a senha, cadastrar, fechar, reabrir, colaborador continua na lista) | Aprovado. MM01C_01 a MM01C_13 mostram a primeira abertura sem instance, o login, a troca de senha, o cadastro da matrícula 2 e a persistência dos dados após reiniciar o sistema. |
+| Conferência do BUG009 (Comissionado, base 1.000,00, comissão 150,00; vendas 2.000,00 → adicional 3.000,00 e total 4.000,00) | conferido. MM01C_14 e MM01C_15 mostram comissão base de 150% aceita (matrícula 3). MM01C_16 e MM01C_17 mostram vendas de 2000, adicional de R$ 3.000,00 e total de R$ 4.000,00. |
+>>>>>>> Stashed changes
