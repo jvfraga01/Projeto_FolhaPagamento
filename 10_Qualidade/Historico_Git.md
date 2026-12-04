@@ -1,6 +1,6 @@
 # Histórico do Git
 
-Exportado em: 26/11/2026 18:37
+Exportado em: 03/12/2026 22:33
 
 ```text
 == Repositório remoto ==
@@ -8,17 +8,40 @@ origin	https://github.com/jvfraga01/Projeto_FolhaPagamento.git (fetch)
 origin	https://github.com/jvfraga01/Projeto_FolhaPagamento.git (push)
 
 == Ramos ==
+  correcao-final
   develop
 * main
+  pessoa-1
   remotes/origin/HEAD -> origin/main
+  remotes/origin/YURI
+  remotes/origin/correcao-final
   remotes/origin/develop
   remotes/origin/main
+  remotes/origin/pessoa-1
 
 == Tags ==
 v1.2-A1         Entrega A1 revisada
 v1.3-A3         Entrega A3
+v1.3.1-A3       Versão 1.3.1 (A3): correção do BUG009 e testes manuais MM01C
 
 == Commits (hash | autor | data | mensagem) ==
+4827209 | João Vitor Fraga da Rocha | 2026-12-03 22:25:51 -0300 | Merge pull request #38 from jvfraga01/correcao-final
+84ee0ae | YuriSoaresD | 2026-12-03 21:58:14 -0300 | Merge pull request #37 from jvfraga01/YURI
+75c0097 | YuriSoaresD | 2026-12-03 21:56:32 -0300 | Documenta reexecução MM01C e homologação
+bdaacd8 | João Vitor Fraga da Rocha | 2026-12-02 18:18:37 -0300 | Merge pull request #35 from jvfraga01/pessoa-1
+02ebe48 | João Vitor Fraga da Rocha | 2026-12-01 20:55:50 -0300 | Merge pull request #34 from jvfraga01/YURI
+0584a2b | YuriSoaresD | 2026-12-01 20:31:46 -0300 | Atualizar manual técnico e do usuário
+8d7a446 | João Vitor Fraga da Rocha | 2026-12-01 09:03:23 -0300 | Merge pull request #33 from jvfraga01/YURI
+b2f0430 | YuriSoaresD | 2026-11-30 21:23:05 -0300 | atualização numero de testes
+73b8561 | YuriSoaresD | 2026-11-30 21:20:23 -0300 | Atualiza testes e métricas da entrega
+d1403b7 | YuriSoaresD | 2026-11-30 21:10:51 -0300 | Corrige data do BUG009 e adiciona evidência
+7b41367 | YuriSoaresD | 2026-11-30 20:49:02 -0300 | Atualiza evidências e registro de defeitos
+9db5e7c | jvfraga01 | 2026-11-30 20:39:23 -0300 | atualizei o arquivo de regras para que funcione conforme os ajustes
+020bb6e | João Vitor Fraga da Rocha | 2026-11-30 20:14:34 -0300 | Merge pull request #32 from jvfraga01/correcao-final
+4b3f8a8 | Pedro da Silva Kolling | 2026-11-30 19:43:38 -0300 | Correçoes
+6fca537 | jvfraga01 | 2026-11-30 19:19:37 -0300 | Correções
+a95daee | YuriSoaresD | 2026-11-26 18:50:07 -0300 | Merge pull request #31 from jvfraga01/develop
+776eb25 | jvfraga01 | 2026-11-26 18:38:55 -0300 | Atualiza histórico e estatísticas do Git
 fc98c37 | João Vitor Fraga da Rocha | 2026-11-26 18:31:28 -0300 | Update export date and commit author statistics
 44a3188 | João Vitor Fraga da Rocha | 2026-11-26 18:29:57 -0300 | Add files via upload
 868b356 | João Vitor Fraga da Rocha | 2026-11-26 18:27:08 -0300 | Update README.md
@@ -285,10 +308,10 @@ bac26a8 | João Vitor Fraga da Rocha | 2026-10-17 19:45:21 -0300 | Create ERS
 fb6b2c0 | jvfraga01 | 2026-09-13 20:09:09 -0300 | Criação do projeto de folha de pagamento com Flask e SQLite. O projeto inclui funcionalidades para cadastro de funcionários, geração de relatórios e visualização de folhas de pagamento individuais.
 
 == Commits por autor ==
-    80	João Vitor Fraga da Rocha
-    67	Pedro da Silva Kolling
-    60	YuriSoaresD
-    31	jvfraga01
+    85	João Vitor Fraga da Rocha
+    68	Pedro da Silva Kolling
+    68	YuriSoaresD
+    34	jvfraga01
     13	Yuri Soares Dutra
      7	PedroKolling7
      6	Luiggi Bortolini
