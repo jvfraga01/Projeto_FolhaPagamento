@@ -16,17 +16,16 @@ Os três tipos de remuneração seguem as fórmulas do cliente:
 - **Comissionado:** salário base + vendas × percentual de comissão.
 - **Por Produção:** salário base + quantidade produzida × valor por unidade.
 
-Não há descontos: salário final = salário base + adicionais.
+Não há descontos: salário final = salário base + adicionais. Não há limite máximo para o percentual de comissão: só valores negativos são recusados (RN005).
 
 ## 2. Instalação
 Requisitos: Windows com Python 3.10 ou superior e um navegador atual (Chrome, Edge ou Firefox). Internet só é necessária para baixar o Python e o Flask.
 
 1. Instale o Python em https://www.python.org/downloads/ marcando **Add Python to PATH**.
-2. Na pasta `05_Codigo_Fonte`, dê dois cliques em **`run.py`** (ou rode `python run.py`).
-3. Se o Flask não estiver instalado, o sistema pergunta se pode instalar: responda `S`.
-4. O navegador abre sozinho em http://127.0.0.1:5000. Para encerrar o sistema, feche a janela preta.
-
-
+2. Descompacte o ZIP da entrega em uma pasta vazia.
+3. Na pasta `05_Codigo_Fonte`, dê dois cliques em **`run.py`** (ou rode `python run.py` em um terminal aberto nessa pasta).
+4. Se o Flask não estiver instalado, o sistema pergunta se pode instalar: responda `S`. Se preferir instalar antes, rode `python -m pip install -r requirements.txt` (o arquivo é `requirements.txt`).
+5. O navegador abre sozinho em http://127.0.0.1:5000. Para encerrar o sistema, feche a janela preta.
 
 Comandos de terminal: `05_Codigo_Fonte/INSTALACAO.md`. O escopo verificado é o Windows; Linux e macOS são opcionais e não fazem parte da verificação.
 
@@ -35,7 +34,7 @@ Comandos de terminal: `05_Codigo_Fonte/INSTALACAO.md`. O escopo verificado é o 
 |---|---|
 | Primeiro acesso | Matrícula `1`, senha `01012000`. O sistema obriga a trocar a senha antes de continuar |
 | Senha dos demais usuários | A inicial é a data de nascimento em DDMMAAAA (ex.: 15031990). Também precisa ser trocada no primeiro login |
-| Regime opcional de metas | Desligado por padrão. Só use com aceite do cliente: `set REGIME_METAS=1` antes de iniciar |
+| Regime opcional de metas | Desligado por padrão. Só use com aceite do cliente: `set REGIME_METAS=1` antes de iniciar. Somente nesse modo existem meta, progressão e teto de 10% |
 | Zerar os dados | Feche o sistema e apague a pasta `instance/`; o banco e o admin inicial são recriados |
 | Backup | Copie o arquivo `instance/folha.db` |
 
@@ -54,6 +53,8 @@ Mensagens de erro de login são genéricas ("Matrícula ou senha incorretos, ou 
 3. **Confirmar cadastro**. A matrícula é gerada pelo sistema e a senha inicial é a data de nascimento (DDMMAAAA).
 
 Como digitar valores: `3000,00`, `3.000,00` e `3.000` valem R$ 3.000,00. Com ponto e sem vírgula, o ponto só vale como milhar quando é seguido de exatamente 3 dígitos; `12.50` vale R$ 12,50. Formatos ambíguos como `1,500.00` são recusados. Valores negativos e texto são recusados com mensagem no campo.
+
+Percentual de comissão: qualquer valor igual ou maior que zero é aceito, inclusive acima de 100%. Exemplo: base 1.000,00, comissão 150,00% e vendas 2.000,00 resultam em adicional de 3.000,00 e total de 4.000,00.
 
 ### 4.3 Consultar, filtrar e alterar colaboradores
 - Menu **Colaboradores** (RH e Financeiro). Filtros combináveis: nome, salário máximo, tipo e status (Ativo, Inativo, Todos).

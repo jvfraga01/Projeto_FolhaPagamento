@@ -1,7 +1,7 @@
 # Testes de Aceitação
 
 Entregável 6.5: cenário testado, resultado esperado, resultado obtido e situação final.
-Os cenários são os critérios de aceitação do cliente (T1, seção 9). Os resultados referem-se à última execução da suíte automatizada: <!--A:testes-->74<!--/A--> testes, <!--A:resultado-->OK, nenhum teste falhou<!--/A-->, em <!--A:data-->17/11/2026 19:08<!--/A--> (`04_Testes/evidencias/saida_unittest.md`), executor <!--A:executor-->João Vitor Fraga<!--/A-->. Se a suíte falhar, a situação das linhas abaixo deixa de valer.
+Os cenários são os critérios de aceitação do cliente (T1, seção 9). Os resultados referem-se à última execução da suíte automatizada: <!--A:testes-->80<!--/A--> testes, <!--A:resultado-->OK, nenhum teste falhou<!--/A-->, em <!--A:data-->30/11/2026 21:12<!--/A--> (`04_Testes/evidencias/saida_unittest.md`), executor <!--A:executor-->Yuri Soares Dutra<!--/A-->. Se a suíte falhar, a situação das linhas abaixo deixa de valer.
 
 | ID | Cenário | Esperado | Obtido (valores verificados pelas asserções) | Situação | Casos |
 |---|---|---|---|---|---|
@@ -62,14 +62,14 @@ Critério de aprovação: todas as tarefas aplicáveis ao perfil de cada partici
 
 ### Reexecução do CT037-M no pacote final (regressão, versão 1.3.1)
 
-A rodada B (MM01) foi feita em 24/11/2026 com o ZIP da branch `develop` da versão 1.3, antes da correção do BUG009 (comissão sem teto de 100%). Esta reexecução repete o CT037-M com o **ZIP executável final** (`07_Executavel/`), em pasta vazia, e confere o caso do BUG009 na tela. Não substitui o MM01: complementa, para que a versão entregue seja a versão testada. Passo a passo em `04_Testes/evidencias/Sequencia_das_Evidencias_MM01C.md` (a criar com as capturas).
+A rodada B (MM01) foi feita em 24/11/2026 com o ZIP da branch `develop` da versão 1.3, antes da correção do BUG009 (comissão sem teto de 100%). Esta reexecução repete o CT037-M com o **ZIP executável final** (`07_Executavel/`), em pasta vazia, e confere o caso do BUG009 na tela. Não substitui o MM01: complementa, para que a versão entregue seja a versão testada. Passo a passo em `04_Testes/evidencias/Sequencia_das_Evidencias_MM01C.md`.
 
 | Campo | Valor |
 |---|---|
-| Versão e pacote testados | <<PREENCHER: versão (1.3.1) e nome do ZIP de `07_Executavel/` usado>> |
-| Data e hora | <<PREENCHER: data e hora da execução>> |
-| Executor | <<PREENCHER: nome de quem executou>> |
-| Ambiente | <<PREENCHER: sistema operacional, versão do Python e navegador>> |
-| Pasta usada | <<PREENCHER: pasta vazia onde o ZIP foi descompactado>> |
-| Resultado do CT037-M (iniciar, trocar a senha, cadastrar, fechar, reabrir, colaborador continua na lista) | <<PREENCHER: Aprovado ou Reprovado, com as capturas MM01C_NN>> |
-| Conferência do BUG009 (Comissionado, base 1.000,00, comissão 150,00; vendas 2.000,00 → adicional 3.000,00 e total 4.000,00) | <<PREENCHER: valores vistos na tela e capturas>> |
+| Versão e pacote testados | Versão 1.3.1; `Projeto_FolhaPagamento_Executavel.zip` de `07_Executavel/`, 65065 bytes, SHA-256 `CC2B82D1DA7FEA770394AA9DE06D22ADAC821DB6E91E4C9F8DE02C6FC61899A4` |
+| Data e hora | 02/12/2026, de 19:22 a 19:31 (versões e SHA-256 conferidos antes, às 18:20 a 18:23) |
+| Executor | João Vitor Fraga |
+| Ambiente | Windows 11 Home 25H2 (compilação 26200.9974), Python 3.13.3, Flask 3.1.3 e Google Chrome 158.0.8127.108 (64 bits) |
+| Pasta usada | `C:\Teste_MMC\Projeto_FolhaPagamento_Executavel\Projeto_FolhaPagamento\05_Codigo_Fonte` |
+| Resultado do CT037-M (iniciar, trocar a senha, cadastrar, fechar, reabrir, colaborador continua na lista) | **Aprovado**. Pasta recém-extraída e `python run.py` (MM01C_01 e 03), login e troca de senha do Administrador (MM01C_04 a 07), cadastro de Pedro Kolling, matrícula 2 (MM01C_08 e 09), servidor reiniciado com log novo (MM01C_11), login com a senha nova (MM01C_12) e lista reaberta com Administrador e Pedro Kolling (MM01C_13). Lacunas: MM01C_02 (`pip install`) e MM01C_10 (Ctrl+C) não foram capturadas, e a mensagem de aviso da troca não aparece em MM01C_06 |
+| Conferência do BUG009 (Comissionado, base 1.000,00, comissão 150,00; vendas 2.000,00 → adicional 3.000,00 e total 4.000,00) | Cadastro aceito sem erro, com comissão 150,00% na lista (MM01C_14 e 15). Com vendas 2.000,00, a folha de Dezembro/2026 mostra Adicionais R$ 3.000,00 e Total R$ 4.000,00 (MM01C_16 e 17) |
