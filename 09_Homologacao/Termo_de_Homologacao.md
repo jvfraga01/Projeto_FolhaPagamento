@@ -36,6 +36,5 @@ O aceite do professor (25/11/2026, 22:26) refere-se ao commit `be6460a` (versão
 | Defeito 2 | BUG010: o consolidador de métricas (`atualizar_documentos.py`) lia mal o log dos testes e publicava 1/58 casos aprovados e requisitos 0/39 |
 | Correção 2 | Leitor corrigido e métricas regeneradas; teste de regressão CT059 (`LeitorDeResultadosTest`) |
 | Versão e tag | 1.3.1, tag `v1.3.1-A3` |
-| Commit | <<PREENCHER: hash curto do commit final de conteúdo>> |
-| Data da correção | <<PREENCHER: data do commit>> |
+| Commit e data da correção | ver `10_Qualidade/Evidencia_Controle_de_Versao.md` |
 | Efeito sobre o aceite | Nenhum cálculo do cliente mudou: Padrão, Comissionado e Por Produção seguem as fórmulas do T1. A mudança só passa a aceitar percentuais acima de 100%; as métricas passam a refletir a execução real |
